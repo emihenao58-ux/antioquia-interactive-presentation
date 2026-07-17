@@ -14,6 +14,8 @@ import { FoodScene } from '@/components/scenes/food-scene'
 import { PersonalitiesScene } from '@/components/scenes/personalities-scene'
 import { ClosingScene } from '@/components/scenes/closing-scene'
 import { IMAGES } from '@/lib/content'
+import { AudioManager } from '@/lib/audio'
+import { AUDIO } from '@/lib/audio/sounds'
 
 interface Scene {
   chapter: number
@@ -222,6 +224,8 @@ export function Deck() {
   const [interacted, setInteracted] = useState(false)
   const touchStartX = useRef<number | null>(null)
 
+  const audioManager = useRef(AudioManager.getInstance()).current
+
   const go = useCallback((dir: 1 | -1) => {
     setInteracted(true)
     setIndex((i) => {
@@ -266,6 +270,83 @@ export function Deck() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [go, jumpTo])
+
+  useEffect(() => {
+  if (!interacted) return
+
+  audioManager.init()
+  audioManager.playBackgroundMusic()
+}, [interacted])
+
+useEffect(() => {
+  if (!interacted) return
+
+switch (index) {
+  case 0:
+  case 1:
+  case 2:
+  case 3:
+    audioManager.playAmbience(AUDIO.ambience.nature)
+    break
+
+  case 4:
+    audioManager.playAmbience(AUDIO.ambience.forest)
+    break
+
+  case 5:
+    audioManager.playAmbience(AUDIO.ambience.guatape)
+    break
+
+  case 6:
+    audioManager.playAmbience(AUDIO.ambience.medellín)
+    break
+
+  case 7:
+  case 8:
+    audioManager.playAmbience(AUDIO.ambience.forest)
+    break
+
+  case 9:
+    audioManager.playAmbience(AUDIO.ambience.coffee)
+    break
+
+case 10:
+  audioManager.playAmbience(AUDIO.ambience.food)
+  break
+
+case 11:
+  audioManager.playAmbience(AUDIO.ambience.coffee)
+  break
+
+case 12:
+  audioManager.playAmbience(AUDIO.ambience.flowers)
+  break
+
+case 13:
+  audioManager.playAmbience(AUDIO.ambience.music)
+  break
+
+case 14:
+  audioManager.playAmbience(AUDIO.ambience.medellin1)
+  break
+
+case 15:
+  audioManager.playAmbience(AUDIO.ambience.medellin1)
+  break
+
+case 16:
+  audioManager.playAmbience(AUDIO.ambience.forest)
+  break
+
+case 17:
+  audioManager.playAmbience(AUDIO.ambience.medellin2)
+  break
+
+case 18:
+  audioManager.playAmbience(AUDIO.ambience.nature)
+  break
+}
+}, [index, interacted])
 
   const onClick = (e: React.MouseEvent) => {
     // Advance on right side, go back on left third
