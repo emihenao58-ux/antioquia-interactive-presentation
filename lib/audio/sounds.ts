@@ -16,5 +16,7 @@ ambience: {
   food: "/audio/ambience/food.mp3",
   flowers: "/audio/ambience/flowers.mp3",
   music: "/audio/ambience/music.mp3",
+  history: "/audio/ambience/history.mp3",
+  nature2: "/audio/ambience/nature2.mp3",
 },
 } as const;

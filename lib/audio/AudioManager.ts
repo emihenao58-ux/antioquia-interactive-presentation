@@ -142,6 +142,67 @@ public stopAmbience(): void {
   this.ambience.currentTime = 0;
 }
 
+public toggleMute(): void {
+  this.isMuted = !this.isMuted;
+
+  if (this.backgroundMusic) {
+    this.backgroundMusic.muted = this.isMuted;
+  }
+
+  if (this.ambience) {
+    this.ambience.muted = this.isMuted;
+  }
+
+  console.log(this.isMuted ? "🔇 Audio silenciado" : "🔊 Audio activado");
+}
+
+public volumeUp(): void {
+  this.volume = Math.min(this.volume + 0.05, 1);
+  this.ambienceVolume = Math.min(this.ambienceVolume + 0.05, 1);
+
+  if (this.backgroundMusic) {
+    this.backgroundMusic.volume = this.volume;
+  }
+
+  if (this.ambience) {
+    this.ambience.volume = this.ambienceVolume;
+  }
+
+  console.log(`🔊 Volumen: ${Math.round(this.volume * 100)}%`);
+}
+
+public volumeDown(): void {
+  this.volume = Math.max(this.volume - 0.05, 0);
+  this.ambienceVolume = Math.max(this.ambienceVolume - 0.05, 0);
+
+  if (this.backgroundMusic) {
+    this.backgroundMusic.volume = this.volume;
+  }
+
+  if (this.ambience) {
+    this.ambience.volume = this.ambienceVolume;
+  }
+
+  console.log(`🔉 Volumen: ${Math.round(this.volume * 100)}%`);
+}
+
+public backgroundVolumeUp(): void {
+  if (!this.backgroundMusic) return;
+
+  this.volume = Math.min(this.volume + 0.05, 1);
+  this.backgroundMusic.volume = this.volume;
+
+  console.log(`🎵 Música: ${Math.round(this.volume * 100)}%`);
+}
+
+public backgroundVolumeDown(): void {
+  if (!this.backgroundMusic) return;
+
+  this.volume = Math.max(this.volume - 0.05, 0);
+  this.backgroundMusic.volume = this.volume;
+
+  console.log(`🎵 Música: ${Math.round(this.volume * 100)}%`);
+}
   // ─────────────────────────────────────────────────────────────
   // Información
   // ─────────────────────────────────────────────────────────────

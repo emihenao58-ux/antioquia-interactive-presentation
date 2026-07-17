@@ -265,6 +265,34 @@ export function Deck() {
           e.preventDefault()
           jumpTo(SCENES.length - 1)
           break
+
+          case 'm':
+case 'M':
+  e.preventDefault()
+  audioManager.toggleMute()
+  break
+
+case '+':
+case '=':
+  e.preventDefault()
+  audioManager.volumeUp()
+  break
+
+case '-':
+case '_':
+  e.preventDefault()
+  audioManager.volumeDown()
+  break
+
+  case '9':
+  e.preventDefault()
+  audioManager.backgroundVolumeDown()
+  break
+
+case '0':
+  e.preventDefault()
+  audioManager.backgroundVolumeUp()
+  break
       }
     }
     window.addEventListener('keydown', onKey)
@@ -303,7 +331,7 @@ switch (index) {
 
   case 7:
   case 8:
-    audioManager.playAmbience(AUDIO.ambience.forest)
+    audioManager.playAmbience(AUDIO.ambience.nature2)
     break
 
   case 9:
@@ -335,7 +363,7 @@ case 15:
   break
 
 case 16:
-  audioManager.playAmbience(AUDIO.ambience.forest)
+  audioManager.playAmbience(AUDIO.ambience.history)
   break
 
 case 17:
